@@ -1,0 +1,80 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui">
+
+<h:head>
+	<title>Perfil onDemand</title>
+	<h:outputStylesheet name="primeicons/primeicons.css"
+		library="primefaces" />
+	<h:outputStylesheet library="css" name="crearCiudadano.css" />
+	<h:outputStylesheet library="css" name="perfilCiudadano.css" />
+	<link rel="stylesheet" type="text/css"
+		href="../resources/css/primeflex/primeflex.css" />
+</h:head>
+<h:body>
+	<h:form rendered="#{empresaMB.verificarSesion()}">
+
+		<div class="p-grid" style="background-color: white;">
+			<div class="p-col">
+				<p:commandLink>
+					<h:graphicImage value="/images/logoProyecto2.png" width="190px"
+						height="95px" />
+				</p:commandLink>
+			</div>
+			<div class="p-col">
+				<div class="box">
+					<p:menuButton value="#{empresaMB.nombreEmpresa}">
+						<p:menuitem value="Salir" action="#{empresaMB.cerrarSesion()}"
+							icon="pi pi-sign-out" />
+					</p:menuButton>
+
+				</div>
+			</div>
+
+		</div>
+
+		<p:tabMenu activeIndex="0">
+			<p:menuitem value="Mi feed" icon="pi pi-home"
+				outcome="/pagEmpresa/pagFeed.xhtml">
+				<f:param name="i" value="0" />
+			</p:menuitem>
+			<p:menuitem value="Buscar Aspirantes" icon="pi pi-search"
+				outcome="/pagEmpresa/pagOferta.xhtml">
+				<f:param name="i" value="1" />
+			</p:menuitem>
+			<p:menuitem value="Perfil" icon="pi pi-file"
+				outcome="/pagEmpresa/pagPerfil.xhtml">
+				<f:param name="i" value="2" />
+			</p:menuitem>
+			<p:menuitem value="Configuración" icon="pi pi-briefcase"
+				outcome="/pagEmpresa/pagConfig.xhtml">
+				<f:param name="i" value="2" />
+			</p:menuitem>
+
+		</p:tabMenu>
+		<center>
+			<h:panelGrid columns="2"
+				styleClass="ui-noborder ui-panelgrid-blank perfil" cellpadding="70">
+				<p:panelGrid columns="2">
+					<f:facet name="header">
+						<p:graphicImage value="/images/user.png" />
+					</f:facet>
+
+					<h:outputText value="Tu nombre: " />
+					<h:outputText
+						value="#{empresaMB.empresaLogin.nombre}" />
+
+					<h:outputText value="Tu NIT : " />
+					<h:outputText value="#{empresaMB.empresaLogin.id}" />
+
+
+				</p:panelGrid>
+
+			</h:panelGrid>
+		</center>
+	</h:form>
+</h:body>
+</html>

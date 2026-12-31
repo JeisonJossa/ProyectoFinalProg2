@@ -1,0 +1,70 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui">
+
+<h:head>
+	<title>Ingresa a onDemand - Ciudadano</title>
+	<h:outputStylesheet library="css" name="login.css" />
+	<link rel="shortcut icon" type="image/x-icon"
+		href="https://a.staticimageserver.com/images/favicon.ico" />
+	<link rel="icon" type="image/x-icon"
+		href="https://a.staticimageserver.com/images/favicon.ico" />
+</h:head>
+<h:body styleClass="bodyLogin">
+	<h:form>
+		<p:growl id="growl" life="2200" showDetail="true" />
+		<div class="loginCol">
+
+			<div>
+				<h:graphicImage value="/images/logoProyecto2.png" width="190px"
+					height="95px" />
+			</div>
+
+			<div class="loginBox">
+
+				<br />
+				<p:inputText styleClass="txtLogin" id="usuario"
+					value="#{empresaMB.empresaACrear.id}" required="true"
+					requiredMessage="Campo requerido"
+					validatorMessage="El formato de usuario es númerico"
+					placeholder="Usuario">
+				</p:inputText>
+
+				<p:message for="usuario" />
+
+				<br></br> <br />
+
+				<p:password styleClass="txtLogin" id="pass"
+					value="#{empresaMB.empresaACrear.contrasenia}" required="true"
+					requiredMessage="Campo requerido" placeholder="Contraseña"></p:password>
+				<p:message for="pass"></p:message>
+
+				<br></br>
+				<p:commandButton id="botonLogin"
+					action="#{empresaMB.empresaLogin()}" value="Ingresar"
+					styleClass="btnLogin" update="@form">
+				</p:commandButton>
+				<br />
+				<center>
+					<p:commandLink id="crearU" action="#{empresaMB.crearEmpresa()}"
+						ajax="false" immediate="true" styleClass="link">
+						<h:outputText value="¿No tienes cuenta?
+						Crea una aquí" />
+					</p:commandLink>
+				</center>
+			</div>
+			<br />
+			<div>
+				<p:commandLink immediate="true" action="#{ciudadanoMB.principal()}"
+					styleClass="link" ajax="false">
+					<h:outputText value="Regresar" />
+				</p:commandLink>
+			</div>
+		</div>
+
+	</h:form>
+</h:body>
+</html>

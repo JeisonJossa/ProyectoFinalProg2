@@ -1,0 +1,30 @@
+.fondo {
+	background-image: url("../images/mesa-de-trabajo.png");
+	background-size: 110%;
+	background-repeat: no-repeat;
+}
+
+.forty-percent {
+	width: 20%;
+}
+
+.thirty-percent {
+	width: 60%;
+}
+
+
+
+.top-alignment {
+	vertical-align: top;
+}
+
+.paneltitulo {
+	border: 0;
+}
+
+.perfil{
+	font-weight: bold;
+	font-size: 20px;
+	
+}
+

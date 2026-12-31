@@ -1,0 +1,106 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui">
+
+<h:head>
+
+</h:head>
+<h:body>
+	<h:form>
+		<center>
+			<h3>Registrar Empresa</h3>
+		</center>
+
+
+		<p:accordionPanel dynamic="true" cache="true">
+			<p:tab title="Empresa">
+				<h:panelGrid columns="3" cellpadding="5">
+					<h:outputLabel for="nombre" value="Nombre: "
+						style="font-weight:bold" />
+					<p:inputText id="nombre" value="#{validationView.text}"
+						required="true" label="Name" />
+					<p:message for="nombre" />
+
+					<h:outputLabel for="perfil" value="Perfil: "
+						style="font-weight:bold" />
+					<p:inputText id="perfil" value="#{validationView.text}"
+						required="true" label="Name" />
+					<p:message for="perfil" />
+
+					<h:outputLabel for="sector" value="Sector: "
+						style="font-weight:bold" />
+					<p:inputText id="sector" value="#{validationView.text}"
+						required="true" label="Name" />
+					<p:message for="sector" />
+
+					<h:outputLabel for="telefono" value="Telefono: "
+						style="font-weight:bold" />
+					<p:inputText id="telefono" value="#{validationView.text}"
+						required="true" label="Name" />
+					<p:message for="telefono" />
+
+					<h:outputLabel for="correo" value="Correo: "
+						style="font-weight:bold" />
+					<p:inputText id="correo" value="#{validationView.text}"
+						required="true" label="Name" />
+					<p:message for="correo" />
+
+				</h:panelGrid>
+			</p:tab>
+			<p:tab title="Oferta Laboral">
+				<h:panelGrid columns="3" cellpadding="5">
+					<h:outputLabel for="cargo" value="Cargo: " style="font-weight:bold" />
+					<p:inputText id="cargo" value="#{validationView.text}"
+						required="true" />
+					<p:message for="cargo" />
+
+					<h:outputLabel for="area" value="Area: " style="font-weight:bold" />
+					<p:inputText id="area" value="#{validationView.text}"
+						required="true" />
+					<p:message for="area" />
+
+					<h:outputLabel for="años" value="Años de experiencia: "
+						style="font-weight:bold" />
+					<p:inputText id="años" value="#{validationView.text}"
+						required="true" />
+					<p:message for="años" />
+					<h:outputLabel for="profesion" value="Profesion: "
+						style="font-weight:bold" />
+					<p:inputText id="profesion" value="#{validationView.text}"
+						required="true" />
+					<p:message for="profesion" />
+
+					<h:outputLabel for="nivel" value="Nivel de Estudios: "
+						style="font-weight:bold" />
+					<p:inputText id="nivel" value="#{validationView.text}"
+						required="true" />
+					<p:message for="nivel" />
+
+					<h:outputLabel for="tipoContrato" value="Tipo De Contrato: "
+						style="font-weight:bold" />
+					<p:inputText id="tipoContrato" value="#{validationView.text}"
+						required="true" />
+					<p:message for="tipoContrato" />
+
+					<h:outputLabel for="salario" value="Salario: "
+						style="font-weight:bold" />
+					<p:inputText id="salario" value="#{validationView.text}"
+						required="true" />
+					<p:message for="salario" />
+
+
+				</h:panelGrid>
+			</p:tab>
+		</p:accordionPanel>
+		<center>
+			<h:panelGrid columns="1" cellpadding="5">
+				<p:commandButton id="iconOnly" value="Registrar" title="Icon Only" />
+			</h:panelGrid>
+		</center>
+	</h:form>
+
+</h:body>
+</html>

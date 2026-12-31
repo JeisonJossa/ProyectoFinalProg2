@@ -1,0 +1,93 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui">
+
+<h:head>
+	<title>Perfil onDemand</title>
+	<h:outputStylesheet name="primeicons/primeicons.css"
+		library="primefaces" />
+	<h:outputStylesheet library="css" name="crearCiudadano.css" />
+	<h:outputStylesheet library="css" name="perfilCiudadano.css" />
+	<link rel="stylesheet" type="text/css"
+		href="../resources/css/primeflex/primeflex.css" />
+
+</h:head>
+
+<h:body>
+	<h:form prependId="false" rendered="#{ciudadanoMB.verificarSesion()}">
+
+		<div class="p-grid">
+			<div class="p-col">
+				<p:commandLink>
+					<h:graphicImage value="/images/logoProyecto2.png" width="190px"
+						height="95px" />
+				</p:commandLink>
+			</div>
+			<div class="p-col">
+				<div class="box">
+					<p:menuButton value="#{ciudadanoMB.nombrePersona}">
+						<p:menuitem value="Salir" action="#{ciudadanoMB.cerrarSesion()}"
+							icon="pi pi-sign-out" />
+					</p:menuButton>
+
+				</div>
+			</div>
+
+		</div>
+
+		<center>
+
+			<h:panelGrid columns="3" cellpadding="5" id="panel2">
+
+				<p:outputLabel for="cedula" value="Cedula:  "
+					style="font-weight:bold" />
+				<p:inputText id="cedula" value="#{ciudadanoMB.ciudadanoLogin.id}"
+					disabled="true" />
+				<p:message for="cedula" />
+
+				<p:outputLabel for="fechaInicL" value="Fecha de Contratación:  "
+					style="font-weight:bold" />
+				<p:datePicker id="fechaInicL"
+					value="#{trabajoMB.trabajoAModificar.fechaInicialExperiencia}"
+					showIcon="true" monthNavigator="true" yearNavigator="true"
+					yearRange="1950:2020" maxdate="#{ciudadanoMB.hoy}" />
+				<p:message for="fechaInicL" />
+
+				<p:outputLabel for="fechaFinL"
+					value="Fecha de Finalización del Contrato:  "
+					style="font-weight:bold" />
+				<p:datePicker id="fechaFinL"
+					value="#{trabajoMB.trabajoAModificar.fechaFinalExperiencia}"
+					showIcon="true" monthNavigator="true" yearNavigator="true"
+					yearRange="1950:2020" maxdate="#{ciudadanoMB.hoy}" />
+				<p:message for="fechaFinL" />
+
+				<p:outputLabel for="empresa" value="Empresa:  "
+					style="font-weight:bold" />
+				<p:inputText id="empresa" value="#{trabajoMB.trabajoAModificar.empresa}" />
+				<p:message for="empresa" />
+
+				<p:outputLabel for="sector" value="Sector:  "
+					style="font-weight:bold" />
+				<p:inputText id="sector" value="#{trabajoMB.trabajoAModificar.sector}" />
+				<p:message for="sector" />
+
+				<p:outputLabel for="cargo" value="Cargo:  " style="font-weight:bold" />
+				<p:inputText id="cargo" value="#{trabajoMB.trabajoAModificar.cargo}" />
+				<p:message for="cargo" />
+
+			</h:panelGrid>
+
+			<p:commandButton value="Guardar"
+				action="#{trabajoMB.actualizarTrabajo()}" update="panel2"></p:commandButton>
+			<p:commandButton action="pagPerfil" value="Cancelar" immediate="true"></p:commandButton>
+		</center>
+	</h:form>
+
+</h:body>
+
+
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui">
+
+<h:head>
+	<title>Perfil onDemand</title>
+	<h:outputStylesheet name="primeicons/primeicons.css"
+		library="primefaces" />
+	<h:outputStylesheet library="css" name="crearCiudadano.css" />
+	<h:outputStylesheet library="css" name="perfilCiudadano.css" />
+	<link rel="stylesheet" type="text/css"
+		href="../resources/css/primeflex/primeflex.css" />
+</h:head>
+<h:body>
+	<h:form prependId="false" rendered="#{empresaMB.verificarSesion()}">
+
+		<div class="p-grid" style="background-color: white;">
+			<div class="p-col">
+				<p:commandLink>
+					<h:graphicImage value="/images/logoProyecto2.png" width="190px"
+						height="95px" />
+				</p:commandLink>
+			</div>
+			<div class="p-col">
+				<div class="box">
+					<p:menuButton value="#{empresaMB.nombreEmpresa}">
+						<p:menuitem value="Salir" action="#{empresaMB.cerrarSesion()}"
+							icon="pi pi-sign-out" />
+					</p:menuButton>
+				</div>
+			</div>
+
+		</div>
+
+		<p:tabMenu activeIndex="2">
+			<p:menuitem value="Mi feed" icon="pi pi-home"
+				outcome="/pagEmpresa/pagFeed.xhtml">
+				<f:param name="i" value="0" />
+			</p:menuitem>
+			<p:menuitem value="Buscar Aspirantes" icon="pi pi-search"
+				outcome="/pagEmpresa/pagOferta.xhtml">
+				<f:param name="i" value="1" />
+			</p:menuitem>
+			<p:menuitem value="Perfil" icon="pi pi-file"
+				outcome="/pagEmpresa/pagPerfil.xhtml">
+				<f:param name="i" value="2" />
+			</p:menuitem>
+			<p:menuitem value="Configuración" icon="pi pi-briefcase"
+				outcome="/pagEmpresa/pagConfig.xhtml">
+				<f:param name="i" value="3" />
+			</p:menuitem>
+
+		</p:tabMenu>
+		<center>
+
+			<h:panelGrid columns="2">
+				<p:outputLabel>
+					<h4>Tus datos personales:</h4>
+				</p:outputLabel>
+
+				<h:panelGrid columns="2" cellpadding="5">
+					<h:panelGrid columns="3" cellpadding="5">
+
+						<p:outputLabel for="nit" value="NIT:  " style="font-weight:bold" />
+						<p:inputText id="nit" value="#{empresaMB.empresaLogin.id}"
+							disabled="true" />
+						<p:message for="nit" />
+
+						<p:outputLabel for="nombre" value="Nombre: "
+							style="font-weight:bold" />
+						<p:inputText id="nombre" value="#{empresaMB.empresaLogin.nombre}"
+							disabled="true" />
+						<p:message for="nombre" />
+
+						<p:outputLabel for="sector" value="Sector: "
+							style="font-weight:bold" />
+						<p:inputText id="sector" value="#{empresaMB.empresaLogin.sector}"
+							disabled="true" />
+						<p:message for="sector" />
+
+						<p:outputLabel for="telefono" value="Telefono: "
+							style="font-weight:bold" />
+						<p:inputText id="telefono"
+							value="#{empresaMB.empresaLogin.telefono}" disabled="true" />
+						<p:message for="telefono" />
+
+						<p:outputLabel for="correo" value="Correo: "
+							style="font-weight:bold" />
+						<p:inputText id="correo" value="#{empresaMB.empresaLogin.correo}"
+							disabled="true" />
+						<p:message for="correo" />
+
+					</h:panelGrid>
+				</h:panelGrid>
+				<center>
+					<h:panelGrid>
+						<p:commandButton icon="pi pi-user-edit" action="updateEmpresa" />
+					</h:panelGrid>
+				</center>
+			</h:panelGrid>
+
+			<h:panelGrid id="listaOfertas" columns="2" cellpadding="70">
+
+				<p:outputLabel>
+					<h4>Tus ofertas laborales</h4>
+				</p:outputLabel>
+
+				<p:dataTable var="ofertaFila" value="#{ofertaMB.listaOfertaE}">
+
+					<p:column>
+
+						<f:facet name="header">
+							<p:outputLabel value="Cargo" />
+						</f:facet>
+						<p:outputLabel value="#{ofertaFila.cargo}"></p:outputLabel>
+
+					</p:column>
+
+					<p:column>
+
+						<f:facet name="header">
+							<p:outputLabel value="Salario" />
+						</f:facet>
+						<p:outputLabel value="#{ofertaFila.salario}"></p:outputLabel>
+
+					</p:column>
+
+					<p:column>
+
+						<f:facet name="header">
+							<p:outputLabel value="Contratación" />
+						</f:facet>
+						<p:outputLabel value="#{ofertaFila.tipoContrato}"></p:outputLabel>
+
+					</p:column>
+
+					<p:column>
+
+						<f:facet name="header">
+							<p:outputLabel value="Editar" />
+						</f:facet>
+						<p:commandLink action="editOferta">
+							<h:graphicImage value="/images/edit.png" width="32px"
+								height="32px" />
+							<f:setPropertyActionListener value="#{ofertaFila}"
+								target="#{ofertaMB.ofertaAModificar}"></f:setPropertyActionListener>
+						</p:commandLink>
+
+					</p:column>
+
+					<p:column>
+
+						<f:facet name="header">
+							<p:outputLabel value="Eliminar" />
+						</f:facet>
+						<p:commandLink action="#{ofertaMB.borrarOferta()}"
+							update="listaOfertas">
+							<h:graphicImage value="/images/delete.png" width="32px"
+								height="32px" />
+							<f:setPropertyActionListener value="#{ofertaFila}"
+								target="#{ofertaMB.ofertaAEliminar}"></f:setPropertyActionListener>
+						</p:commandLink>
+
+
+					</p:column>
+
+				</p:dataTable>
+
+				<p:outputLabel>
+					<h4>Añadir uno nuevo</h4>
+				</p:outputLabel>
+
+				<p:commandButton icon="pi pi-plus"
+					action="#{ofertaMB.iniciarOferta()}" />
+
+			</h:panelGrid>
+
+		</center>
+	</h:form>
+</h:body>
+</html>

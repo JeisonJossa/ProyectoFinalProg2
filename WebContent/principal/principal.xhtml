@@ -1,0 +1,67 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui">
+
+<h:head>
+	<title>onDemand - Inicio</title>
+	<h:outputStylesheet library="css" name="principal.css" />
+	<h:outputStylesheet name="primeicons/primeicons.css"
+		library="primefaces" />
+
+</h:head>
+<body>
+	<h:form>
+
+		<div class="header">
+			<div class="column">
+				<p:commandLink>
+					<h:graphicImage value="/images/logoProyecto2.png" width="190px"
+						height="95px" />
+				</p:commandLink>
+			</div>
+			<div class="column">
+				<div class="botonLogin">
+					<p:menuButton value="Ingresa aquí">
+						<p:menuitem value="Personas"
+							action="#{empleadoMB.inicioSesion()}" />
+						<p:menuitem value="Empresas"
+							action="#{empresaMB.inicioSesion()}" />
+					</p:menuButton>
+				</div>
+			</div>
+		</div>
+		<br />
+		<div>
+			<div class="topnav" id="navegar">
+				<a href="contact.jsf">Nosotros</a> <a href="ofertas.jsf">Ofertas</a>
+				<a href="principal.jsf" class="active">Inicio</a>
+			</div>
+		</div>
+
+		<div class="content">
+
+			<div class="principalCol">
+				<div class="imagMain"></div>
+				<div class="textMain">CONSIGUE A LOS MEJORES</div>
+				<br />
+				<div class="btnMain">
+					<h:commandButton value="Registra tu empresa" styleClass="btnMain" action="/pagEmpresa/loginEmpresa">
+					</h:commandButton>
+				</div>
+			</div>
+			<br /> <br />
+
+			<div class='container'>
+				<p>UNA NUEVA FORMA DE BUSCAR EMPLEO</p>
+				<div class="btnMain">
+					<h:commandButton value="Empieza a buscar ofertas" styleClass="btnMain" action="/pagUsr/loginCiudadano" immediate="true"></h:commandButton>
+				</div>
+			</div>
+		</div>
+	</h:form>
+
+</body>
+</html>

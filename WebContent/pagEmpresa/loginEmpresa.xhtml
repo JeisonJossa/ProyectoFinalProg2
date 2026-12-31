@@ -1,0 +1,182 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui">
+
+<h:head>
+	<title>Creacion de usuario - Empresa</title>
+	<h:outputStylesheet library="css" name="crearCiudadano.css" />
+	<h:outputStylesheet name="primeicons/primeicons.css"
+		library="primefaces" />
+</h:head>
+<h:body styleClass="fondo">
+	<h:form prependId="false" id="userform">
+		<p:growl id="growl" life="1000" showDetail="true" />
+		<p:panelGrid styleClass="ui-noborder ui-panelgrid-blank" columns="2"
+			style="width: 100%"
+			columnClasses="forty-percent top-alignment, thirty-percent">
+
+			<p:commandLink>
+				<h:graphicImage value="/images/logoProyecto2.png" width="190px"
+					height="95px" />
+			</p:commandLink>
+
+			<p:outputPanel styleClass="titulo">
+				<h3>Registra tu empresa</h3>
+			</p:outputPanel>
+
+
+		</p:panelGrid>
+
+
+
+		<p:layout style="min-width:300px;min-height:466px;">
+
+			<p:layoutUnit position="west" resizable="false" size="330"
+				minSize="40" maxSize="330">
+
+				<br />
+				<br />
+				<br />
+
+				<center>
+					<p:outputPanel deferred="true">
+						<h3>¿Ya tienes una cuenta?</h3>
+					</p:outputPanel>
+
+
+
+					<p:commandLink id="ingreso" action="#{ciudadanoMB.inicioSesion()}"
+						ajax="false" style="margin-right:20px;" immediate="true">
+						<h:outputText value="Ingresa aquí" />
+					</p:commandLink>
+					<br /> <br />
+					<h:graphicImage value="/images/usuario.png" width="32px"
+						height="32px" />
+
+					<p:outputPanel deferred="true">
+						<h3>¿Buscando empleo? Ingresa aquí</h3>
+					</p:outputPanel>
+
+
+
+					<p:commandLink id="ingEmpresa"
+						action="#{ciudadanoMB.crearUsuario()}" style="margin-right:20px;"
+						immediate="true">
+						<h:outputText value="Crea tu hoja de vida" />
+					</p:commandLink>
+					<br /> <br />
+					<h:graphicImage value="/images/company.png" width="32px"
+						height="32px" />
+
+				</center>
+
+			</p:layoutUnit>
+
+			<p:layoutUnit position="center" resizable="false">
+
+
+				<p:accordionPanel dynamic="true" cache="true">
+					<p:tab title="Empresa">
+						<h:panelGrid columns="3" cellpadding="5">
+
+							<h:outputLabel for="nit" value="NIT:  "
+								style="font-weight:bold" />
+							<p:inputText id="nit" value="#{empresaMB.empresaACrear.id}"
+								required="true" requiredMessage="Campo requerido"  />
+							<p:message for="nit" />
+							
+							
+							<h:outputLabel for="pass" value="Contraseña:  "
+								style="font-weight:bold" />
+							<p:password id="pass"
+								value="#{empresaMB.empresaACrear.contrasenia}"
+								feedback="true" required="true"
+								requiredMessage="Campo requerido" />
+							<p:message for="pass" />
+
+							<h:outputLabel for="nombre" value="Nombre: "
+								style="font-weight:bold" />
+							<p:inputText id="nombre" value="#{empresaMB.empresaACrear.nombre}"
+								required="true" requiredMessage="Campo requerido"  />
+							<p:message for="nombre" />
+
+							<h:outputLabel for="sector" value="Sector: "
+								style="font-weight:bold" />
+							<p:inputText id="sector" value="#{empresaMB.empresaACrear.sector}"
+								required="true" requiredMessage="Campo requerido"  />
+							<p:message for="sector" />
+
+							<h:outputLabel for="telefono" value="Telefono: "
+								style="font-weight:bold" />
+							<p:inputText id="telefono" value="#{empresaMB.empresaACrear.telefono}"
+								required="true" requiredMessage="Campo requerido"  />
+							<p:message for="telefono" />
+
+							<h:outputLabel for="correo" value="Correo: "
+								style="font-weight:bold" />
+							<p:inputText id="correo" value="#{empresaMB.empresaACrear.correo}"
+								required="true" requiredMessage="Campo requerido"  />
+							<p:message for="correo" />
+
+						</h:panelGrid>
+					</p:tab>
+					<!--<p:tab title="Oferta Laboral">
+						<h:panelGrid columns="3" cellpadding="5">
+							<h:outputLabel for="cargo" value="Cargo: "
+								style="font-weight:bold" />
+							<p:inputText id="cargo" value="#{validationView.text}"
+								required="true" requiredMessage="Campo requerido" />
+							<p:message for="cargo" />
+
+							<h:outputLabel for="area" value="Area: " style="font-weight:bold" />
+							<p:inputText id="area" value="#{validationView.text}"
+								required="true" requiredMessage="Campo requerido" />
+							<p:message for="area" />
+
+							<h:outputLabel for="años" value="Años de experiencia: "
+								style="font-weight:bold" />
+							<p:inputText id="años" value="#{validationView.text}"
+								required="true" requiredMessage="Campo requerido" />
+							<p:message for="años" />
+							<h:outputLabel for="profesion" value="Profesion: "
+								style="font-weight:bold" />
+							<p:inputText id="profesion" value="#{validationView.text}"
+								required="true" requiredMessage="Campo requerido" />
+							<p:message for="profesion" />
+
+							<h:outputLabel for="nivel" value="Nivel de Estudios: "
+								style="font-weight:bold" />
+							<p:inputText id="nivel" value="#{validationView.text}"
+								required="true" requiredMessage="Campo requerido" />
+							<p:message for="nivel" />
+
+							<h:outputLabel for="tipoContrato" value="Tipo De Contrato: "
+								style="font-weight:bold" />
+							<p:inputText id="tipoContrato" value="#{validationView.text}"
+								required="true" requiredMessage="Campo requerido" />
+							<p:message for="tipoContrato" />
+
+							<h:outputLabel for="salario" value="Salario: "
+								style="font-weight:bold" />
+							<p:inputText id="salario" value="#{validationView.text}"
+								required="true" requiredMessage="Campo requerido" />
+							<p:message for="salario" />
+
+
+						</h:panelGrid>
+					</p:tab>-->
+				</p:accordionPanel>
+			</p:layoutUnit>
+		</p:layout>
+		<center>
+			<h:panelGrid columns="1" cellpadding="5">
+				<p:commandButton action="#{empresaMB.buscarEmpresa()}"
+					id="registrar" value="Registrar" update="userform" />
+			</h:panelGrid>
+		</center>
+	</h:form>
+</h:body>
+</html>

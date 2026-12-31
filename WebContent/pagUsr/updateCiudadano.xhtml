@@ -1,0 +1,114 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui">
+
+<h:head>
+	<title>Perfil onDemand</title>
+	<h:outputStylesheet name="primeicons/primeicons.css"
+		library="primefaces" />
+	<h:outputStylesheet library="css" name="crearCiudadano.css" />
+	<h:outputStylesheet library="css" name="perfilCiudadano.css" />
+	<link rel="stylesheet" type="text/css"
+		href="../resources/css/primeflex/primeflex.css" />
+
+</h:head>
+
+<h:body>
+	<h:form prependId="false" rendered="#{ciudadanoMB.verificarSesion()}">
+
+		<div class="p-grid">
+			<div class="p-col">
+				<p:commandLink>
+					<h:graphicImage value="/images/logoProyecto2.png" width="190px"
+						height="95px" />
+				</p:commandLink>
+			</div>
+			<div class="p-col">
+				<div class="box">
+					<p:menuButton value="#{ciudadanoMB.nombrePersona}">
+						<p:menuitem value="Salir" action="#{ciudadanoMB.cerrarSesion()}"
+							icon="pi pi-sign-out" />
+					</p:menuButton>
+
+				</div>
+			</div>
+
+		</div>
+
+		<center>
+
+			<h:panelGrid columns="3" cellpadding="5" id="panel2">
+
+				<p:outputLabel for="cedula" value="Cedula:  "
+					style="font-weight:bold" />
+				<p:inputText id="cedula" value="#{ciudadanoMB.ciudadanoLogin.id}"
+					disabled="true" />
+				<p:message for="cedula" />
+
+				<p:outputLabel for="nombreUsr" value="Nombres: "
+					style="font-weight:bold" />
+				<p:inputText id="nombreUsr"
+					value="#{ciudadanoMB.ciudadanoLogin.nombre}" />
+				<p:message for="nombreUsr" />
+
+				<p:outputLabel for="apellidos" value="Apellidos: "
+					style="font-weight:bold" />
+				<p:inputText id="apellidos"
+					value="#{ciudadanoMB.ciudadanoLogin.apellido}" />
+				<p:message for="apellidos" />
+
+				<p:outputLabel for="fechaNac" value="Fecha de nacimiento: "
+					style="font-weight:bold" />
+				<p:datePicker id="fechaNac"
+					value="#{ciudadanoMB.ciudadanoLogin.fechaNacimiento}"
+					monthNavigator="true" yearNavigator="true" yearRange="1950:2020"
+					maxdate="#{ciudadanoMB.hoy}" />
+				<p:message for="fechaNac" />
+
+				<p:outputLabel for="lugarNac" value="Lugar de nacimiento: "
+					style="font-weight:bold" />
+				<p:inputText id="lugarNac"
+					value="#{ciudadanoMB.ciudadanoLogin.lugarNacimiento}" />
+				<p:message for="lugarNac" />
+
+				<p:outputLabel for="dir" value="Dirección: "
+					style="font-weight:bold" />
+				<p:inputText id="dir"
+					value="#{ciudadanoMB.ciudadanoLogin.direccion}" />
+				<p:message for="dir" />
+
+				<p:outputLabel for="telefono" value="Teléfono: "
+					style="font-weight:bold" />
+				<p:inputText id="telefono"
+					value="#{ciudadanoMB.ciudadanoLogin.telefono}" />
+				<p:message for="telefono" />
+
+				<p:outputLabel for="civil" value="Estado civil: "
+					style="font-weight:bold" />
+				<p:selectOneMenu id="civil"
+					value="#{ciudadanoMB.ciudadanoLogin.estadoCivil}">
+
+					<f:selectItem itemLabel="Seleccione" itemValue="" />
+					<f:selectItem itemLabel="Soltero(a)" itemValue="Soltero" />
+					<f:selectItem itemLabel="Casado(a)" itemValue="Casado" />
+					<f:selectItem itemLabel="Viudo(a)" itemValue="Viudo" />
+					<f:selectItem itemLabel="Divorciado(a)" itemValue="Divorciado" />
+					<f:selectItem itemLabel="Unión libre" itemValue="Union" />
+
+				</p:selectOneMenu>
+				<p:message for="civil" />
+
+			</h:panelGrid>
+			<p:commandButton value="Guardar"
+				action="#{ciudadanoMB.actualizarCiudadano()}" update="panel2"></p:commandButton>
+			<p:commandButton action="pagPerfil" value="Cancelar" immediate="true"></p:commandButton>
+		</center>
+	</h:form>
+
+</h:body>
+
+
+</html>

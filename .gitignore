@@ -1,0 +1,7 @@
+/target/
+JavaSource/hibernate.cfg.xml
+.classpath
+JavaSource/hibernate1.cfg.xml
+
+### Credenciales locales ###
+hibernate.properties

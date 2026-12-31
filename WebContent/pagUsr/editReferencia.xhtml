@@ -1,0 +1,102 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui">
+
+<h:head>
+	<title>Perfil onDemand</title>
+	<h:outputStylesheet name="primeicons/primeicons.css"
+		library="primefaces" />
+	<h:outputStylesheet library="css" name="crearCiudadano.css" />
+	<h:outputStylesheet library="css" name="perfilCiudadano.css" />
+	<link rel="stylesheet" type="text/css"
+		href="../resources/css/primeflex/primeflex.css" />
+
+</h:head>
+
+<h:body>
+	<h:form prependId="false" rendered="#{ciudadanoMB.verificarSesion()}">
+
+		<div class="p-grid">
+			<div class="p-col">
+				<p:commandLink>
+					<h:graphicImage value="/images/logoProyecto2.png" width="190px"
+						height="95px" />
+				</p:commandLink>
+			</div>
+			<div class="p-col">
+				<div class="box">
+					<p:menuButton value="#{ciudadanoMB.nombrePersona}">
+						<p:menuitem value="Salir" action="#{ciudadanoMB.cerrarSesion()}"
+							icon="pi pi-sign-out" />
+					</p:menuButton>
+
+				</div>
+			</div>
+
+		</div>
+
+		<center>
+
+			<h:panelGrid columns="3" cellpadding="5" id="panel3">
+
+				<p:outputLabel for="cedula" value="Cedula:  "
+					style="font-weight:bold" />
+				<p:inputText id="cedula" value="#{ciudadanoMB.ciudadanoLogin.id}"
+					disabled="true" />
+				<p:message for="cedula" />
+
+				<p:outputLabel for="tipoRef" value="Tipo de Referencia:  "
+					style="font-weight:bold" />
+				<p:selectOneMenu id="tipoRef"
+					value="#{referenciaMB.referenciaAModificar.referencia}" required="true"
+					requiredMessage="Campo requerido">
+					<f:selectItem itemLabel="Seleccione" itemValue="" />
+					<f:selectItem itemLabel="Familiar" itemValue="Familiar" />
+					<f:selectItem itemLabel="Laboral" itemValue="Laboral" />
+					<f:selectItem itemLabel="Personal" itemValue="Personal" />
+				</p:selectOneMenu>
+				<p:message for="tipoRef" />
+
+				<p:outputLabel for="nombreRef" value="Nombre:  "
+					style="font-weight:bold" />
+				<p:inputText id="nombreRef"
+					value="#{referenciaMB.referenciaAModificar.nombreReferencia}"
+					required="true" requiredMessage="Campo requerido" />
+				<p:message for="nombreRef" />
+
+				<p:outputLabel for="relacion" value="Relacion:  "
+					style="font-weight:bold" />
+				<p:inputText id="relacion"
+					value="#{referenciaMB.referenciaAModificar.relacionReferencia}"
+					required="true" requiredMessage="Campo requerido" />
+				<p:message for="relacion" />
+
+				<p:outputLabel for="telRef" value="Teléfono:  "
+					style="font-weight:bold" />
+				<p:inputText id="telRef"
+					value="#{referenciaMB.referenciaAModificar.telReferencia}"
+					required="true" requiredMessage="Campo requerido" />
+				<p:message for="telRef" />
+
+				<p:outputLabel for="dirRef" value="Dirección:  "
+					style="font-weight:bold" />
+				<p:inputText id="dirRef"
+					value="#{referenciaMB.referenciaAModificar.dirReferencia}"
+					required="true" requiredMessage="Campo requerido" />
+				<p:message for="dirRef" />
+
+			</h:panelGrid>
+
+			<p:commandButton value="Guardar"
+				action="#{referenciaMB.actualizarReferencia()}" update="panel3"></p:commandButton>
+			<p:commandButton action="pagPerfil" value="Cancelar" immediate="true"></p:commandButton>
+		</center>
+	</h:form>
+
+</h:body>
+
+
+</html>

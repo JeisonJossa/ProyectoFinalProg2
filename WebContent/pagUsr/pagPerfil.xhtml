@@ -1,0 +1,399 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui">
+
+<h:head>
+	<title>Perfil onDemand</title>
+	<h:outputStylesheet name="primeicons/primeicons.css"
+		library="primefaces" />
+	<h:outputStylesheet library="css" name="crearCiudadano.css" />
+	<h:outputStylesheet library="css" name="perfilCiudadano.css" />
+	<link rel="stylesheet" type="text/css"
+		href="../resources/css/primeflex/primeflex.css" />
+</h:head>
+<h:body>
+	<h:form prependId="false" rendered="#{ciudadanoMB.verificarSesion()}">
+
+		<div class="p-grid" style="background-color: white;">
+			<div class="p-col">
+				<p:commandLink>
+					<h:graphicImage value="/images/logoProyecto2.png" width="190px"
+						height="95px" />
+				</p:commandLink>
+			</div>
+			<div class="p-col">
+				<div class="box">
+					<p:menuButton value="#{ciudadanoMB.nombrePersona}">
+						<p:menuitem value="Salir" action="#{ciudadanoMB.cerrarSesion()}"
+							icon="pi pi-sign-out" />
+					</p:menuButton>
+				</div>
+			</div>
+
+		</div>
+
+		<p:tabMenu activeIndex="2">
+			<p:menuitem value="Mi feed" icon="pi pi-home"
+				outcome="/pagUsr/pagFeed.xhtml">
+				<f:param name="i" value="0" />
+			</p:menuitem>
+			<p:menuitem value="Buscar Ofertas" icon="pi pi-search"
+				outcome="/pagUsr/pagOferta.xhtml">
+				<f:param name="i" value="1" />
+			</p:menuitem>
+			<p:menuitem value="Perfil" icon="pi pi-file"
+				outcome="/pagUsr/pagPerfil.xhtml">
+				<f:param name="i" value="2" />
+			</p:menuitem>
+			<p:menuitem value="Configuración" icon="pi pi-briefcase"
+				outcome="/pagUsr/pagConfig.xhtml">
+				<f:param name="i" value="3" />
+			</p:menuitem>
+
+		</p:tabMenu>
+		<center>
+
+			<h:panelGrid columns="2">
+				<p:outputLabel>
+					<h4>Tus datos personales:</h4>
+				</p:outputLabel>
+
+				<h:panelGrid columns="2" cellpadding="5">
+					<h:panelGrid columns="3" cellpadding="5">
+
+						<p:outputLabel for="cedula" value="Cedula:  "
+							style="font-weight:bold" />
+						<p:inputText id="cedula" value="#{ciudadanoMB.ciudadanoLogin.id}"
+							disabled="true" />
+						<p:message for="cedula" />
+
+						<p:outputLabel for="nombreUsr" value="Nombres: "
+							style="font-weight:bold" />
+						<p:inputText id="nombreUsr"
+							value="#{ciudadanoMB.ciudadanoLogin.nombre}" disabled="true" />
+						<p:message for="nombreUsr" />
+
+						<p:outputLabel for="apellidos" value="Apellidos: "
+							style="font-weight:bold" />
+						<p:inputText id="apellidos"
+							value="#{ciudadanoMB.ciudadanoLogin.apellido}" disabled="true" />
+						<p:message for="apellidos" />
+
+						<p:outputLabel for="fechaNac" value="Fecha de nacimiento: "
+							style="font-weight:bold" />
+						<p:datePicker id="fechaNac"
+							value="#{ciudadanoMB.ciudadanoLogin.fechaNacimiento}"
+							disabled="true" monthNavigator="true" yearNavigator="true"
+							yearRange="1950:2020" maxdate="#{ciudadanoMB.hoy}" />
+						<p:message for="fechaNac" />
+
+						<p:outputLabel for="lugarNac" value="Lugar de nacimiento: "
+							style="font-weight:bold" />
+						<p:inputText id="lugarNac"
+							value="#{ciudadanoMB.ciudadanoLogin.lugarNacimiento}"
+							disabled="true" />
+						<p:message for="lugarNac" />
+
+						<p:outputLabel for="dir" value="Dirección: "
+							style="font-weight:bold" />
+						<p:inputText id="dir"
+							value="#{ciudadanoMB.ciudadanoLogin.direccion}" disabled="true" />
+						<p:message for="dir" />
+
+						<p:outputLabel for="telefono" value="Teléfono: "
+							style="font-weight:bold" />
+						<p:inputText id="telefono"
+							value="#{ciudadanoMB.ciudadanoLogin.telefono}" disabled="true" />
+						<p:message for="telefono" />
+
+						<p:outputLabel for="civil" value="Estado civil: "
+							style="font-weight:bold" />
+						<p:inputText id="civil"
+							value="#{ciudadanoMB.ciudadanoLogin.estadoCivil}" disabled="true" />
+						<p:message for="civil" />
+
+						<p:outputLabel for="mail" value="Correo electrónico:"
+							style="font-weight:bold" />
+						<p:inputText id="mail" value="#{ciudadanoMB.ciudadanoLogin.mail}"
+							validatorMessage="El email no es correecto" disabled="true">
+							<f:validateRegex
+								pattern="[\w\.-]*[a-zA-Z0-9_]@[\w\.-]*[a-zA-Z0-9]\.[a-zA-Z][a-zA-Z\.]*[a-zA-Z]" />
+						</p:inputText>
+						<p:message for="mail" />
+
+					</h:panelGrid>
+				</h:panelGrid>
+				<center>
+					<h:panelGrid>
+						<p:commandButton icon="pi pi-user-edit" action="updateCiudadano" />
+					</h:panelGrid>
+				</center>
+			</h:panelGrid>
+
+			<h:panelGrid>
+				<h:commandLink>
+					<p:graphicImage value="/images/pdf.png" />
+					<p:dataExporter type="pdf" target="tbl" fileName="datos" />
+				</h:commandLink>
+			</h:panelGrid>
+
+
+
+
+			<h:panelGrid id="listaEstudio" columns="2" cellpadding="70|">
+
+				<p:outputLabel>
+					<h4>Tus logros academicos</h4>
+				</p:outputLabel>
+
+
+				<p:dataTable var="estudioFila" value="#{estudioMB.listaEstudio}"
+					id="tbl">
+					<f:facet name="header">
+						<div style="float: right; padding-top: 5px;">
+							<h:commandLink>
+								<p:graphicImage value="/images/pdf.png" width="24" height="24" />
+								<p:dataExporter type="pdf" target="tbl" fileName="estudios" />
+							</h:commandLink>
+
+						</div>
+					</f:facet>
+					<p:column>
+
+						<f:facet name="header">
+							<p:outputLabel value="Nombre" />
+						</f:facet>
+						<p:outputLabel value="#{estudioFila.titulo}"></p:outputLabel>
+
+					</p:column>
+
+					<p:column>
+
+						<f:facet name="header">
+							<p:outputLabel value="Nivel" />
+						</f:facet>
+						<p:outputLabel value="#{estudioFila.nivelAcademico}"></p:outputLabel>
+
+					</p:column>
+
+					<p:column sortBy="#{estudioFila.fechaFinEstudio}">
+
+						<f:facet name="header">
+							<p:outputLabel value="Fecha Final" />
+						</f:facet>
+						<p:outputLabel value="#{estudioFila.fechaFinEstudio}"></p:outputLabel>
+
+					</p:column>
+
+					<p:column>
+
+						<f:facet name="header">
+							<p:outputLabel value="Editar" />
+						</f:facet>
+						<p:commandLink action="editEstudio">
+							<h:graphicImage value="/images/edit.png" width="32px"
+								height="32px" />
+							<f:setPropertyActionListener value="#{estudioFila}"
+								target="#{estudioMB.estudioAModificar}"></f:setPropertyActionListener>
+						</p:commandLink>
+
+					</p:column>
+
+					<p:column>
+
+						<f:facet name="header">
+							<p:outputLabel value="Eliminar" />
+						</f:facet>
+						<p:commandLink action="#{estudioMB.borrarEstudio()}"
+							update="listaEstudio">
+							<h:graphicImage value="/images/delete.png" width="32px"
+								height="32px" />
+							<f:setPropertyActionListener value="#{estudioFila}"
+								target="#{estudioMB.estudioAEliminar}"></f:setPropertyActionListener>
+						</p:commandLink>
+
+
+					</p:column>
+				</p:dataTable>
+
+				<p:outputLabel>
+					<h4>Añadir uno nuevo</h4>
+				</p:outputLabel>
+
+				<p:commandButton icon="pi pi-plus"
+					action="#{estudioMB.iniciarEstudio()}" />
+
+			</h:panelGrid>
+
+			<h:panelGrid id="listaTrabajo" columns="2" cellpadding="70">
+
+				<p:outputLabel>
+					<h4>Tus experiencias laborales</h4>
+				</p:outputLabel>
+
+				<p:dataTable var="trabajoFila" value="#{trabajoMB.listaTrabajo}">
+
+					<f:facet name="header">
+						<div style="float: right; padding-top: 5px;">
+							<h:commandLink>
+								<p:graphicImage value="/images/pdf.png" width="24" height="24" />
+								<p:dataExporter type="pdf" target="tbl" fileName="estudios" />
+							</h:commandLink>
+
+						</div>
+					</f:facet>
+
+					<p:column>
+
+						<f:facet name="header">
+							<p:outputLabel value="Cargo" />
+						</f:facet>
+						<p:outputLabel value="#{trabajoFila.cargo}"></p:outputLabel>
+
+					</p:column>
+
+					<p:column>
+
+						<f:facet name="header">
+							<p:outputLabel value="Empresa" />
+						</f:facet>
+						<p:outputLabel value="#{trabajoFila.empresa}"></p:outputLabel>
+
+					</p:column>
+
+					<p:column sortBy="#{trabajoFila.fechaFinalExperiencia}">
+
+						<f:facet name="header">
+							<p:outputLabel value="Fecha Final" />
+						</f:facet>
+						<p:outputLabel value="#{trabajoFila.fechaFinalExperiencia}"></p:outputLabel>
+
+					</p:column>
+
+					<p:column>
+
+						<f:facet name="header">
+							<p:outputLabel value="Editar" />
+						</f:facet>
+						<p:commandLink action="editTrabajo">
+							<h:graphicImage value="/images/edit.png" width="32px"
+								height="32px" />
+							<f:setPropertyActionListener value="#{trabajoFila}"
+								target="#{trabajoMB.trabajoAModificar}"></f:setPropertyActionListener>
+						</p:commandLink>
+
+					</p:column>
+
+					<p:column>
+
+						<f:facet name="header">
+							<p:outputLabel value="Eliminar" />
+						</f:facet>
+						<p:commandLink action="#{trabajoMB.borrarEstudio()}"
+							update="listaTrabajo">
+							<h:graphicImage value="/images/delete.png" width="32px"
+								height="32px" />
+							<f:setPropertyActionListener value="#{trabajoFila}"
+								target="#{trabajoMB.trabajoAEliminar}"></f:setPropertyActionListener>
+						</p:commandLink>
+
+
+					</p:column>
+
+				</p:dataTable>
+
+				<p:outputLabel>
+					<h4>Añadir una nueva</h4>
+				</p:outputLabel>
+
+				<p:commandButton icon="pi pi-plus"
+					action="#{trabajoMB.iniciarTrabajo()}" />
+
+			</h:panelGrid>
+
+			<h:panelGrid id="listaReferencia" columns="2" cellpadding="70">
+
+
+
+				<p:outputLabel>
+					<h4>Cuentanos sobre tus conocidos</h4>
+				</p:outputLabel>
+
+				<p:dataTable var="refFila" value="#{referenciaMB.listaReferencia}">
+					<f:facet name="header">
+						<div style="float: right; padding-top: 5px;">
+							<h:commandLink>
+								<p:graphicImage value="/images/pdf.png" width="24" height="24" />
+								<p:dataExporter type="pdf" target="tbl" fileName="estudios" />
+							</h:commandLink>
+
+						</div>
+					</f:facet>
+					<p:column>
+
+						<f:facet name="header">
+							<p:outputLabel value="Nombre" />
+						</f:facet>
+						<p:outputLabel value="#{refFila.nombreReferencia}"></p:outputLabel>
+
+					</p:column>
+
+					<p:column>
+
+						<f:facet name="header">
+							<p:outputLabel value="Tipo de referencia" />
+						</f:facet>
+						<p:outputLabel value="#{refFila.referencia}"></p:outputLabel>
+
+					</p:column>
+
+					<p:column>
+
+						<f:facet name="header">
+							<p:outputLabel value="Editar" />
+						</f:facet>
+						<p:commandLink action="editReferencia">
+							<h:graphicImage value="/images/edit.png" width="32px"
+								height="32px" />
+							<f:setPropertyActionListener value="#{refFila}"
+								target="#{referenciaMB.referenciaAModificar}"></f:setPropertyActionListener>
+						</p:commandLink>
+
+					</p:column>
+
+					<p:column>
+
+						<f:facet name="header">
+							<p:outputLabel value="Eliminar" />
+						</f:facet>
+						<p:commandLink action="#{referenciaMB.borrarReferencia()}"
+							update="listaReferencia">
+							<h:graphicImage value="/images/delete.png" width="32px"
+								height="32px" />
+							<f:setPropertyActionListener value="#{refFila}"
+								target="#{referenciaMB.referenciaAEliminar}"></f:setPropertyActionListener>
+						</p:commandLink>
+
+
+					</p:column>
+
+				</p:dataTable>
+
+				<p:outputLabel>
+					<h4>Añadir una nueva</h4>
+				</p:outputLabel>
+
+				<p:commandButton icon="pi pi-plus"
+					action="#{referenciaMB.iniciarReferencia()}" />
+
+			</h:panelGrid>
+
+
+
+		</center>
+	</h:form>
+</h:body>
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui">
+
+<h:head>
+	<title>Creacion de usuario</title>
+	<h:outputStylesheet library="css" name="crearCiudadano.css" />
+	<h:outputStylesheet name="primeicons/primeicons.css"
+		library="primefaces" />
+</h:head>
+<h:body styleClass="fondo">
+	<h:form prependId="true" id="userform">
+		<p:growl id="growl" life="1000" showDetail="true" />
+		<p:panelGrid styleClass="ui-noborder ui-panelgrid-blank" columns="2"
+			style="width: 100%"
+			columnClasses="forty-percent top-alignment, thirty-percent">
+
+			<p:commandLink action="principal/principal.jsf" immediate="true"
+				ajax="false">
+				<h:graphicImage value="/images/logoProyecto2.png" width="120px"
+					height="95px" />
+			</p:commandLink>
+
+			<p:outputPanel styleClass="titulo">
+				<h3>Crear usuario</h3>
+			</p:outputPanel>
+
+
+		</p:panelGrid>
+
+
+
+		<p:layout style="min-width:300px;min-height:466px;">
+
+			<p:layoutUnit position="west" resizable="false" size="330"
+				minSize="40" maxSize="330">
+
+				<br />
+				<br />
+				<br />
+
+				<center>
+					<p:outputPanel deferred="true">
+						<h3>¿Ya tienes una cuenta?</h3>
+					</p:outputPanel>
+
+
+
+					<p:commandLink id="ingreso" action="#{empleadoMB.inicioSesion()}"
+						ajax="false" style="margin-right:20px;" immediate="true">
+						<h:outputText value="Ingresa aquí" />
+					</p:commandLink>
+					<br /> <br />
+					<h:graphicImage value="/images/usuario.png" width="32px"
+						height="32px" />
+
+
+				</center>
+
+			</p:layoutUnit>
+
+			<p:layoutUnit position="center" resizable="false">
+
+
+				<p:accordionPanel id="panelaco">
+
+
+					<p:tab title="Información del Empleado">
+						<h:panelGrid id="grid" columns="3" cellpadding="5">
+						
+							<h:outputLabel for="id" value="Identificacion: "
+								style="font-weight:bold" />
+							<p:inputText id="id"
+								value="#{empleadoMB.empleadoACrear.identificacion}" required="true"
+								requiredMessage="Campo requerido" readonly="true"/>
+							<p:message for="id" />
+
+							<h:outputLabel for="nombre" value="Nombres: "
+								style="font-weight:bold" />
+							<p:inputText id="nombre"
+								value="#{empleadoMB.empleadoACrear.nombre}" required="true"
+								requiredMessage="Campo requerido" />
+							<p:message for="nombre" />
+
+							<h:outputLabel for="pass" value="Contraseña:  "
+								style="font-weight:bold" />
+							<p:password id="pass"
+								value="#{empleadoMB.empleadoACrear.contrasena}" feedback="true"
+								required="true" requiredMessage="Campo requerido" />
+							<p:message for="pass" />
+
+							<h:outputLabel for="fechaIng" value="Fecha de ingreso: "
+								style="font-weight:bold" />
+							<p:datePicker id="fechaIng"
+								value="#{empleadoMB.empleadoACrear.fechaIngreso}"
+								monthNavigator="true" yearNavigator="true" yearRange="1950:2020"
+								required="true" requiredMessage="Campo requerido"
+								maxdate="#{empleadoMB.hoy}" />
+							<p:message for="fechaIng" />
+
+							<h:outputLabel for="arl" value="ARL: " style="font-weight:bold" />
+							<p:inputText id="arl" value="#{empleadoMB.empleadoACrear.arl.nombre}"
+								required="true" requiredMessage="Campo requerido" />
+							<p:message for="arl" />
+
+							<h:outputLabel for="eps" value="EPS: " style="font-weight:bold" />
+							<p:inputText id="eps" value="#{empleadoMB.empleadoACrear.eps.nombre}"
+								required="true" requiredMessage="Campo requerido" />
+							<p:message for="eps" />
+
+							<h:outputLabel for="pension" value="Pensión: "
+								style="font-weight:bold" />
+							<p:inputText id="pension"
+								value="#{empleadoMB.empleadoACrear.pension.nombre}" required="true"
+								requiredMessage="Campo requerido" />
+							<p:message for="pension" />
+
+							<h:outputLabel for="cargo" value="Cargo: "
+								style="font-weight:bold" />
+							<p:inputText id="cargo"
+								value="#{empleadoMB.empleadoACrear.cargo.nombre}" required="true"
+								requiredMessage="Campo requerido" />
+							<p:message for="cargo" />
+
+							
+
+							<h:outputLabel for="administrador" value="¿Es administrador? "
+								style="font-weight:bold" />
+							<p:selectBooleanCheckbox id="administrador"
+								value="#{empleadoMB.empleadoACrear.administrador}" />
+
+
+						</h:panelGrid>
+					</p:tab>
+
+				</p:accordionPanel>
+			</p:layoutUnit>
+		</p:layout>
+		<center>
+			<h:panelGrid columns="1" cellpadding="5">
+				<h:commandButton action="#{empleadoMB.buscarEmpleado()}"
+					id="registrar" value="Registrar" update="userform">
+				</h:commandButton>
+			</h:panelGrid>
+		</center>
+	</h:form>
+</h:body>
+</html>

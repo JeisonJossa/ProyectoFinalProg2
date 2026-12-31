@@ -1,0 +1,113 @@
+.box, .sample-layout>div {
+	 
+	text-align: center;
+	padding-top: 1em;
+	padding-bottom: 1em;
+	border-radius: 4px;
+}
+
+.configBtn{
+	color: #047cdc;
+	width: 200px;
+	height: 40px;
+	border: 0px;
+	border-radius: 5px !important;
+	background-color: white;
+	cursor: pointer;
+	margin-top: 6px;
+	height: 40px;
+}
+
+.txtConfig{
+	color: white;
+	font-size: 14px;
+	font-family: 'Muli', sans-serif;
+	text-align: center;
+	width: 600px;
+	height: 30px;
+	border: 1px ;
+	border-radius: 10px;
+}
+
+.configBox{
+	background-color: #047cdc;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-direction: column;
+	width: 750px;
+	height: 150px;
+	margin-top: 5px;
+	border-radius: 8px;
+	padding: 40px 40px 30px;
+}
+
+.perfilBox{
+	background-color: #047cdc;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-direction: column;
+	width: 750px;
+	height: 150px;
+	margin-top: 5px;
+	border-radius: 8px;
+	padding: 40px 40px 30px;
+}
+
+.configCol{
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-direction: column;
+	padding: 0px 30px;
+}
+
+.boxC {
+	background-color: #cce4f7;
+	text-align: center;
+	padding-top: 1em;
+	padding-bottom: 1em;
+	border-radius: 4px;
+}
+
+.box-stretched {
+	height: 100%;
+}
+
+.sample-layout {
+	margin: 0;
+}
+
+.sample-layout>div {
+	border: 1px solid #ffffff;
+}
+
+.vertical-container {
+	margin: 0;
+	height: 200px;
+	background: #efefef;
+	border-radius: 4px;
+}
+
+.nested-grid .p-col-4 {
+	padding-bottom: 1em;
+}
+
+.logo {
+	width: 5%;
+}
+
+
+
+.detail {
+	width: 85%;
+	padding-left: 25px;
+}
+
+.ui-dataview-list .ui-dataview-row {
+        border-bottom: 1px solid #A8A8A8;
+        padding: 25px 10px;
+        /* with the exported variables from Nova and Luna Themes*/
+        border-bottom-color: var(--input-border-color, #A8A8A8);
+    }
