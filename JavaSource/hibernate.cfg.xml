@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-configuration PUBLIC
+		"-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+		"http://www.hibernate.org/dtd/hibernate-configuration-3.0.dtd">
+<hibernate-configuration>
+    <session-factory>
+        <property name="hibernate.connection.driver_class">com.mysql.jdbc.Driver</property>
+        <!-- La contrasena va en JavaSource/hibernate.properties (local, ignorado por git) -->
+        <property name="hibernate.connection.url">jdbc:mysql://localhost:3306/proyectobd_c3</property>
+        <property name="hibernate.connection.username">root</property>
+        <property name="hibernate.default_catalog">proyectobd_c3</property>
+        <property name="hibernate.default_schema">proyectobd_c3</property>
+        <property name="hibernate.dialect">org.hibernate.dialect.MySQLInnoDBDialect</property>
+        
+        <property name="hibernate.current_session_context_class">thread</property>
+        
+        <mapping class="co.edu.unbosque.model.Aplicacion" />
+        <mapping class="co.edu.unbosque.model.Arl" />
+        <mapping class="co.edu.unbosque.model.Cargo" />
+        <mapping class="co.edu.unbosque.model.Dependencia" />      
+		<mapping class="co.edu.unbosque.model.Empleado" />
+		<mapping class="co.edu.unbosque.model.Empresa" />
+		<mapping class="co.edu.unbosque.model.Eps" />
+		<mapping class="co.edu.unbosque.model.Estudio" />
+		
+		<mapping class="co.edu.unbosque.model.Oferta" />
+		<mapping class="co.edu.unbosque.model.Pension" />
+		<mapping class="co.edu.unbosque.model.Referencia" />
+		<mapping class="co.edu.unbosque.model.Sector" />
+		<mapping class="co.edu.unbosque.model.Trabajo" />
+    </session-factory>
+</hibernate-configuration>
